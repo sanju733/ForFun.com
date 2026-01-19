@@ -2,11 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
-<!-- IMPORTANT FOR MOBILE -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JUST FOR YOU ❤️</title>
+<title>Just For You ❤️</title>
 
 <style>
 * {
@@ -15,29 +12,38 @@
 
 body {
     margin: 0;
-    min-height: 100vh; /* FIXES MOBILE HEIGHT ISSUE */
+    min-height: 100vh;
     background: linear-gradient(135deg, #ff9a9e, #fad0c4);
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: Arial, sans-serif;
     overflow: hidden;
-    text-transform: uppercase; /* CAPITAL LETTERS */
+    text-transform: uppercase;
 }
 
 .card {
     background: white;
-    padding: 24px;
+    padding: 25px;
     border-radius: 20px;
     text-align: center;
     width: 90%;
-    max-width: 360px; /* RESPONSIVE */
-    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    max-width: 360px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    animation: heartbeat 2s infinite;
+    position: relative;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    25% { transform: scale(1.02); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.02); }
+    100% { transform: scale(1); }
 }
 
 h1 {
     color: #ff4d6d;
-    margin-bottom: 10px;
 }
 
 p {
@@ -45,67 +51,99 @@ p {
     line-height: 1.5;
 }
 
+.buttons {
+    margin-top: 15px;
+    position: relative;
+    height: 60px;
+}
+
 button {
-    padding: 12px 25px;
+    padding: 12px 24px;
     font-size: 16px;
     border-radius: 25px;
     border: none;
     cursor: pointer;
-    margin: 10px;
+    position: absolute;
+    transition: 0.3s;
 }
 
 #yes {
     background: #ff4d6d;
     color: white;
+    left: 0;
 }
 
 #no {
     background: #ccc;
+    right: 0;
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: red;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- AUDIO -->
-<audio id="noSound">
-    <source src="no.mp3" type="audio/mpeg">
-</audio>
-
 <div class="card" id="card">
     <h1>HALOOOII 💕</h1>
 
     <p>
-        IF MY HEART HAD A HOME,  
-        IT WOULD BE WHEREVER YOU ARE.  
-        I LOVE YOU 🌸
+        IF MY HEART HAD A HOME,<br>
+        IT WOULD BE WHEREVER YOU ARE 🌸
     </p>
 
     <p>WILL YOU BE MINE? 🙂</p>
 
-    <button id="yes" onclick="celebrate()">YES 💘</button>
-    <button id="no" onclick="no()">NO 🙈</button>
+    <div class="buttons">
+        <button id="yes" onclick="yes()">YES 💘</button>
+        <button id="no" onmouseover="runAway()">NO 🙈</button>
+    </div>
 </div>
 
 <script>
-function no() {
-    document.getElementById("card").innerHTML = `
-        <h1>😭😭😭</h1>
-        <p> so sad 😭😭</p>
-        
-    `;
+function runAway() {
+    const noBtn = document.getElementById("no");
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 80 - 40;
+
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
 }
 
-
-
-function celebrate() {
+function yes() {
     document.getElementById("card").innerHTML = `
         <h1>YAY!!! 🎉💖</h1>
         <p>YOU SAID YES 😍</p>
-        <p>
-            A NEW STORY BEGGINS 
-        </p>
+        <p>A NEW STORY BEGINS ✨</p>
     `;
+    createConfetti();
+}
+
+function createConfetti() {
+    for (let i = 0; i < 40; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.background = 
+            ["#ff4d6d", "#ffd166", "#ff9a9e"][Math.floor(Math.random()*3)];
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
 }
 </script>
 
